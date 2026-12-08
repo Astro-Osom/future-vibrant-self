@@ -3,18 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sample Movie — Future Vibrant Self</title>
+<title>Sample Movie — FVS Movies</title>
 <meta name="description" content="Frankie’s story. Made with FVS">
-<meta property="og:title" content="Sample Movie — Future Vibrant Self">
+<meta property="og:title" content="Sample Movie — FVS Movies">
 <meta property="og:description" content="Frankie’s story. Made with FVS">
 <meta property="og:image" content="https://fvsmovies.com/assets/v3/frank-story-poster.jpg">
 <meta property="og:url" content="https://fvsmovies.com/movie/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://fvsmovies.com/movie/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Frankie’s story. Made with FVS",
+ "description": "Frankie’s story. Made with FVS",
+ "thumbnailUrl": "https://fvsmovies.com/assets/v3/frank-story-poster.jpg",
+ "contentUrl": "https://fvsmovies.com/assets/v3/frank-story.mp4",
+ "uploadDate": "2026-12-08T11:48:00-08:00",
+ "duration": "PT3M48S",
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://fvsmovies.com/#org",
+  "name": "FVS Movies",
+  "url": "https://fvsmovies.com/"
+ }
+}
+</script>
 <link rel="icon" type="image/png" href="/assets/v3/fvs-logo-960.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --void: #0D0B08;          /* warm near-black — "not dead black, has life in it" */
@@ -22,7 +41,7 @@
     --ink: #08090d;
     --text: #eff2f7;
     --dim: #99a2b2;
-    --faint: #59616f;
+    --faint: #8790a0;
     --teal: #1EC8C8;
     --pink: #E84B8A;
     --gold: #F0A500;
@@ -114,7 +133,7 @@
     border-top: 1px solid var(--hairline-soft); padding: 32px 28px 40px;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
   }
-  footer .links { display: flex; gap: 26px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   footer a, footer span { font-family: var(--sans); font-weight: 300; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
   footer a:hover { color: var(--teal); }
 </style>
@@ -124,10 +143,10 @@
 <div class="grain-page"></div>
 
 <nav class="scrolled">
-  <a class="wordmark" href="/">Future Vibrant Self</a>
+  <a class="wordmark" href="/">FVS Movies</a>
   <div class="nav-links">
     <a class="nav-tab" href="/movie/" aria-current="page">Sample Movie</a>
-    <a class="nav-cta" href="/#waitlist">Try the Beta</a>
+    <a class="nav-cta" href="/#waitlist">Tell me when it&rsquo;s ready</a>
   </div>
 </nav>
 
@@ -149,7 +168,7 @@
     <!--email_off--><a href="mailto:frankie@fvsmovies.com">Contact</a><!--/email_off-->
     <a href="https://www.instagram.com/futurevibrantself/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://frankjreina.substack.com/" target="_blank" rel="noopener">Substack</a>
-    <a href="https://www.frankreina.com/" target="_blank" rel="noopener">Frank Reina</a>
+    <a href="https://www.frankiereina.com/" target="_blank" rel="noopener">Frank Reina</a>
   </div>
 </footer>
 

@@ -3,18 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Future Vibrant Self — Turn your life into a movie.</title>
+<title>FVS Movies — Turn your life into a movie.</title>
 <meta name="description" content="Transform one important chapter of your life into a powerful story. All you need is your phone.">
-<meta property="og:title" content="Future Vibrant Self — Turn your life into a movie.">
+<meta property="og:title" content="FVS Movies — Turn your life into a movie.">
 <meta property="og:description" content="Transform one important chapter of your life into a powerful story. All you need is your phone.">
 <meta property="og:image" content="https://fvsmovies.com/assets/v3/studio-hero.jpg">
 <meta property="og:url" content="https://fvsmovies.com/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://fvsmovies.com/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://fvsmovies.com/#org",
+   "name": "FVS Movies",
+   "alternateName": "Future Vibrant Self",
+   "legalName": "Future Vibrant Self, Inc.",
+   "url": "https://fvsmovies.com/",
+   "logo": "https://fvsmovies.com/assets/v3/fvs-logo-960.png",
+   "email": "frankie@fvsmovies.com",
+   "founder": {
+    "@id": "https://fvsmovies.com/#frank"
+   },
+   "sameAs": [
+    "https://www.instagram.com/futurevibrantself/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://fvsmovies.com/#frank",
+   "name": "Frank Reina",
+   "alternateName": "Frankie Reina",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://fvsmovies.com/#org"
+   },
+   "url": "https://www.frankiereina.com/",
+   "sameAs": [
+    "https://www.imdb.com/name/nm2676940/",
+    "https://www.linkedin.com/in/frankjreina/",
+    "https://frankjreina.substack.com/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://fvsmovies.com/#site",
+   "name": "FVS Movies",
+   "url": "https://fvsmovies.com/",
+   "description": "Transform one important chapter of your life into a powerful story. All you need is your phone.",
+   "publisher": {
+    "@id": "https://fvsmovies.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://fvsmovies.com/#app",
+   "name": "FVS Movies",
+   "applicationCategory": "MultimediaApplication",
+   "description": "Transform one important chapter of your life into a powerful story. All you need is your phone.",
+   "url": "https://fvsmovies.com/",
+   "publisher": {
+    "@id": "https://fvsmovies.com/#org"
+   }
+  }
+ ]
+}
+</script>
 <link rel="icon" type="image/png" href="assets/v3/fvs-logo-960.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
   /* ── Tokens (ported from the app: src/design/tokens.ts, constants/theme.ts) ── */
   :root {
@@ -23,7 +84,7 @@
     --ink: #08090d;
     --text: #eff2f7;
     --dim: #99a2b2;
-    --faint: #59616f;
+    --faint: #8790a0;
     --teal: #1EC8C8;
     --pink: #E84B8A;
     --gold: #F0A500;
@@ -121,10 +182,10 @@
     text-align: center; padding: 92px 24px 30px; position: relative; overflow: hidden;
   }
   .hero-logo {
-    width: min(230px, 52vw); display: block; margin: 0 auto 26px;
+    width: min(230px, 52vw); height: auto; display: block; margin: 0 auto 26px;
     mix-blend-mode: screen;
     opacity: 0; transform: scale(0.94);
-    animation: logoswell 1.8s cubic-bezier(0.34, 1.4, 0.64, 1) 0.3s forwards;
+    animation: logoswell 1.1s cubic-bezier(0.34, 1.4, 0.64, 1) 0.1s forwards;
   }
   @keyframes logoswell { to { opacity: 1; transform: scale(1); } }
   .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
@@ -184,6 +245,11 @@
   }
   .hero-video:hover .hero-video-play::before { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.12); }
   .hero-video:hover .hero-video-play i { border-color: transparent transparent transparent rgba(255,255,255,0.92); }
+  /* phone: smaller and lower, so it does not cover the words in the video */
+  @media (max-width: 760px) {
+    .hero-video-play::before { width: 44px; height: 44px; top: 82%; }
+    .hero-video-play i { top: 82%; border-width: 8px 0 8px 13px; }
+  }
   /* sound on: triangle → a stop/mute square (tap again to mute) */
   .hero-video-play.sound-on i { border: 0; width: 16px; height: 16px; border-radius: 3px; background: rgba(255,255,255,0.88); transform: translate(-50%, -50%); }
   .hero-video.playing .hero-video-play { opacity: 0; pointer-events: none; }
@@ -194,6 +260,16 @@
     pointer-events: none; z-index: 1;
   }
   .hero-video.playing::after { display: none; }
+
+  @media (min-width: 1000px) {
+    .first-screen {
+      display: grid; grid-template-columns: minmax(430px, 5fr) 8fr; align-items: center;
+      min-height: min(100vh, 900px); padding: 76px 0 36px; background: #000;
+    }
+    .first-screen .hero { padding: 0 28px; }
+    .first-screen h1 { font-size: clamp(34px, 3.3vw, 50px); }
+    .first-screen .hero-video::after { display: none; }
+  }
 
   /* looping video inside a full-bleed band — show the WHOLE frame (no crop), so the
      composition is identical on desktop and mobile. Band height follows the media's
@@ -224,7 +300,7 @@
       0 0 18px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.24),    /* mid white bloom */
       0 0 52px rgba(159,232,255,0.25), 0 0 80px rgba(159,232,255,0.17);    /* wide cool wash */
   }
-  .cold-open { opacity: 0; animation: coldopen 1.5s ease 1.2s forwards; }
+  .cold-open { opacity: 0; animation: coldopen 0.7s ease 0.25s forwards; }
   @keyframes coldopen { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .cold-open, .hero-logo { opacity: 1; transform: none; animation: none; } }
 
@@ -517,7 +593,7 @@
     border-top: 1px solid var(--hairline-soft); padding: 32px 28px 40px;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
   }
-  footer .links { display: flex; gap: 26px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 12px 26px; }
   footer a, footer span { font-family: var(--sans); font-weight: 300; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
   footer a:hover { color: var(--teal); }
 </style>
@@ -527,16 +603,19 @@
 <div class="grain-page"></div>
 
 <nav id="nav">
-  <a class="wordmark" href="#top">Future Vibrant Self</a>
+  <a class="wordmark" href="#top">FVS Movies</a>
   <div class="nav-links">
     <a class="nav-tab" href="/movie/">Sample Movie</a>
-    <a class="nav-cta" href="#waitlist">Try the Beta</a>
+    <a class="nav-cta" href="#waitlist">Tell me when it&rsquo;s ready</a>
   </div>
 </nav>
 
+<main>
+<!-- on a computer: words and signup on the left, the whole video on the right. On a phone: one above the other. -->
+<div class="first-screen">
 <!-- 1 · HERO — cold open: black, the glass-logo ident swells, then the words -->
 <header class="hero" id="top">
-  <img class="hero-logo" src="assets/v3/fvs-logo-960.png" alt="FVS">
+  <img class="hero-logo" src="assets/v3/fvs-logo-960.png" alt="FVS" width="960" height="530">
   <div class="hero-content cold-open">
     <h1>Tell your story.<br>We make the movie.</h1>
     <!-- same signup as #waitlist below; a different source, so we can see which box works (Frank, Dec 8: one box, just the email) -->
@@ -545,7 +624,7 @@
         <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
         <input type="hidden" name="source" value="website-v3-top">
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="cta" type="submit">Try the Beta</button>
+        <button class="cta" type="submit">Tell me when it&rsquo;s ready</button>
       </form>
       <p class="form-success" role="status">You&rsquo;re on the list.</p>
       <p class="form-note">By joining, you agree to our <a href="/terms.html" style="color: inherit; border-bottom: 1px solid rgba(255,255,255,0.25);">Terms &amp; Privacy</a>.</p>
@@ -556,15 +635,17 @@
 <!-- full-bleed promo splash — edge to edge, NO borders (Frank 8-03) -->
 <div class="hero-video" id="heroVideo">
   <video id="heroLoop" autoplay muted loop playsinline preload="auto" poster="assets/v3/promo-poster.jpg">
-    <source src="assets/v3/fvs-promo.mp4" type="video/mp4">
+    <source media="(max-width: 760px)" src="assets/v4/fvs-promo-phone.mp4" type="video/mp4">
+    <source src="assets/v4/fvs-promo.mp4" type="video/mp4">
   </video>
   <button class="hero-video-play" id="heroPlay" aria-label="Play with sound"><i></i></button>
+</div>
 </div>
 
 <!-- 2 · WHAT FVS IS -->
 <section class="fvs-is" id="fvs-is">
   <div class="studio-hero">
-    <img src="assets/v3/studio-hero.jpg" alt="Telling your story to your phone"
+    <img src="assets/v3/studio-hero.jpg" alt="Telling your story to your phone" width="1600" height="884" loading="lazy"
          onerror="this.onerror=null;this.src='assets/v3/still-sunset.jpg'">
     <div class="studio-hero-copy">
       <div class="wrap">
@@ -577,8 +658,9 @@
 
 <!-- the transform statement — set over the water -->
 <section class="break-img">
-  <video class="break-media ar43" muted loop playsinline preload="metadata" poster="assets/v3/still-underwater.jpg">
-    <source src="assets/v3/fish-underwater.mp4" type="video/mp4">
+  <video class="break-media ar43" muted loop playsinline preload="none" poster="assets/v4/still-underwater.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/fish-underwater-phone.mp4" type="video/mp4">
+    <source src="assets/v4/fish-underwater.mp4" type="video/mp4">
   </video>
   <div class="break-copy lc"><p class="bc-line nw">Discover something new about you</p></div>
 </section>
@@ -594,7 +676,7 @@
         <div class="step"><div class="num">03</div><p>FVS doesn&rsquo;t replay your answers in order. It shapes selected moments into a documentary-style story. <b>Not everything makes it into your movie.</b></p></div>
       </div>
       <div class="rv">
-        <div class="phone"><div class="phone-screen"><img src="assets/v3/q1-still.jpg" alt="Future Vibrant Self — Question 1" loading="lazy"></div></div>
+        <div class="phone"><div class="phone-screen"><img src="assets/v3/q1-still.jpg" alt="FVS Movies — Question 1" loading="lazy"></div></div>
       </div>
     </div>
     <div class="neon-section rv" style="text-align:center; margin-top: 18px; line-height: 1.8;">The future of storytelling<br>is your hero&rsquo;s journey</div>
@@ -602,23 +684,26 @@
 </section>
 
 <section class="break-img">
-  <video class="break-media" muted loop playsinline preload="metadata" poster="assets/v3/redwoods-poster.jpg">
-    <source src="assets/v3/redwoods.mp4" type="video/mp4">
+  <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/redwoods-poster.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/redwoods-phone.mp4" type="video/mp4">
+    <source src="assets/v4/redwoods.mp4" type="video/mp4">
   </video>
   <div class="break-copy tl"><p class="bc-line nw">Choose your moments</p></div>
 </section>
 
 <!-- PINK WALL — "we layer it into your movie" -->
 <section class="break-img">
-  <video class="break-media" muted loop playsinline preload="metadata" poster="assets/v3/pink-wall-poster.jpg">
-    <source src="assets/v3/pink-wall.mp4" type="video/mp4">
+  <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/pink-wall-poster.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/pink-wall-phone.mp4" type="video/mp4">
+    <source src="assets/v4/pink-wall.mp4" type="video/mp4">
   </video>
   <div class="break-copy br"><p class="bc-line nw">We layer it into your movie</p></div>
 </section>
 
 <section class="break-img">
-  <video class="break-media" muted loop playsinline preload="metadata" poster="assets/v3/feet-in-surf-poster.jpg">
-    <source src="assets/v3/feet-in-surf.mp4?v=4" type="video/mp4">
+  <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/feet-in-surf-poster.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/feet-in-surf-phone.mp4" type="video/mp4">
+    <source src="assets/v4/feet-in-surf.mp4" type="video/mp4">
   </video>
   <div class="break-copy tl"><p class="bc-line nw">No video editing skills required</p></div>
 </section>
@@ -628,16 +713,18 @@
 </section>
 
 <section class="break-img">
-  <video class="break-media" muted loop playsinline preload="metadata" poster="assets/v3/dog-ball-catch-poster.jpg">
-    <source src="assets/v3/dog-ball-catch.mp4" type="video/mp4">
+  <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/dog-ball-catch-poster.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/dog-ball-catch-phone.mp4" type="video/mp4">
+    <source src="assets/v4/dog-ball-catch.mp4" type="video/mp4">
   </video>
   <div class="break-copy lc"><p class="bc-line nw">Small moments become big memories</p></div>
 </section>
 
 <!-- 8MM — "a story you can share" (media swapped, captions kept in place) -->
 <section class="break-img">
-  <video class="break-media" muted loop playsinline preload="metadata" poster="assets/v3/8mm-poster.jpg">
-    <source src="assets/v3/8mm.mp4" type="video/mp4">
+  <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/8mm-poster.jpg">
+    <source media="(max-width: 760px)" src="assets/v4/8mm-phone.mp4" type="video/mp4">
+    <source src="assets/v4/8mm.mp4" type="video/mp4">
   </video>
   <div class="break-copy tr"><p class="bc-line nw">A story you can share</p></div>
 </section>
@@ -654,7 +741,7 @@
     <div class="rv" style="text-align:center;">
       <div class="neon-section">Where It Began</div>
     </div>
-    <p class="origin-lede rv" style="margin-top: 22px;">After a breakup, grief, and the sudden collapse of his career, founder <a href="https://www.frankreina.com/" target="_blank" rel="noopener" class="inline-link">Frank Reina</a> had nothing left but his own story. So he made a film about facing the pain, and reinventing who he was &mdash; physically, emotionally, and spiritually.</p>
+    <p class="origin-lede rv" style="margin-top: 22px;">After a breakup, grief, and the sudden collapse of his career, founder <a href="https://www.frankiereina.com/" target="_blank" rel="noopener" class="inline-link">Frank Reina</a> had nothing left but his own story. So he made a film about facing the pain, and reinventing who he was &mdash; physically, emotionally, and spiritually.</p>
     <p class="origin-lede rv" style="margin-top: 18px;">What he discovered was simple:</p>
     <p class="origin-lede rv" style="margin-top: 10px;">When we reshape the chapters that define us, our stories become a source of power.</p>
     <p class="origin-lede rv" style="margin-top: 16px;">They can give someone else the courage to shape their own future.</p>
@@ -681,12 +768,14 @@
       <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
       <input type="hidden" name="source" value="website-v3">
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="cta" type="submit">Try the Beta</button>
+      <button class="cta" type="submit">Tell me when it&rsquo;s ready</button>
     </form>
     <p class="form-success" role="status">You&rsquo;re on the list.</p>
     <p class="form-note" style="margin-top: 8px; opacity: 0.7;">By joining, you agree to our <a href="/terms.html" style="color: inherit; border-bottom: 1px solid rgba(255,255,255,0.25);">Terms &amp; Privacy</a>.</p>
   </div>
 </section>
+
+</main>
 
 <footer>
   <span>© 2026 Future Vibrant Self</span>
@@ -696,7 +785,7 @@
     <!--email_off--><a href="mailto:frankie@fvsmovies.com">Contact</a><!--/email_off-->
     <a href="https://www.instagram.com/futurevibrantself/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://frankjreina.substack.com/" target="_blank" rel="noopener">Substack</a>
-    <a href="https://www.frankreina.com/" target="_blank" rel="noopener">Frank Reina</a>
+    <a href="https://www.frankiereina.com/" target="_blank" rel="noopener">Frank Reina</a>
   </div>
 </footer>
 
@@ -801,7 +890,7 @@
       if (!res.ok) throw new Error('bad status');
     } catch (_) {
       btn.disabled = false;
-      btn.textContent = 'Try the Beta';
+      btn.textContent = 'Tell me when it\u2019s ready';
       // never fall back to a raw submit (it shows the function's JSON reply as a page)
       let note = form.parentNode.querySelector('.form-error');
       if (!note) { note = document.createElement('p'); note.className = 'form-note form-error'; note.setAttribute('role', 'alert');
