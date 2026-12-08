@@ -218,6 +218,7 @@
   © 2026 Future Vibrant Self · <a href="/">fvsmovies.com</a>
 </footer>
 
+<script defer src="/assets/site-count.js" data-page="beta"></script>
 <script>
   const form = document.getElementById('beta-form');
   const errEl = document.getElementById('error');
@@ -264,6 +265,7 @@
 
       if (res.ok) {
         // 200 — success (duplicate is treated the same)
+        window.fvsCount?.signup();
         document.getElementById('form-view').style.display = 'none';
         document.getElementById('success-view').classList.add('show');
         return;
