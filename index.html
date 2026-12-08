@@ -101,6 +101,18 @@
     padding: 9px 20px; transition: border-color 0.3s ease;
   }
   .nav-cta:hover { border-color: var(--teal); }
+  .wordmark, .nav-tab, .nav-cta { white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-tab { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; color: var(--text); text-decoration: none; padding: 9px 0; transition: color 0.3s ease; }
+  .nav-tab:hover, .nav-tab[aria-current] { color: var(--teal); }
+  @media (max-width: 640px) {
+    nav { padding: 16px; }
+    .wordmark { font-size: 10px; letter-spacing: 0.06em; }
+    .nav-links { gap: 12px; }
+    .nav-tab, .nav-cta { letter-spacing: 0.02em; }
+    .nav-cta { padding: 6px 12px; }
+  }
+  @media (max-width: 379px) { .wordmark { font-size: 9px; letter-spacing: 0; } .nav-links { gap: 8px; } .nav-tab, .nav-cta { font-size: 11px; } .nav-cta { padding: 5px 9px; } }
 
   /* ── Hero — cold open: black, the glass logo swells, then the words ── */
   .hero {
@@ -516,7 +528,10 @@
 
 <nav id="nav">
   <a class="wordmark" href="#top">Future Vibrant Self</a>
-  <a class="nav-cta" href="#waitlist">Try the Beta</a>
+  <div class="nav-links">
+    <a class="nav-tab" href="/movie/">Sample Movie</a>
+    <a class="nav-cta" href="#waitlist">Try the Beta</a>
+  </div>
 </nav>
 
 <!-- 1 · HERO — cold open: black, the glass-logo ident swells, then the words -->
@@ -532,7 +547,7 @@
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button class="cta" type="submit">Try the Beta</button>
       </form>
-      <p class="form-success" role="status">You&rsquo;re on the list. Your story is safe with us — and it stays yours.</p>
+      <p class="form-success" role="status">You&rsquo;re on the list.</p>
       <p class="form-note">By joining, you agree to our <a href="/terms.html" style="color: inherit; border-bottom: 1px solid rgba(255,255,255,0.25);">Terms &amp; Privacy</a>.</p>
     </div>
   </div>
@@ -668,7 +683,7 @@
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="cta" type="submit">Try the Beta</button>
     </form>
-    <p class="form-success" role="status">You&rsquo;re on the list. Your story is safe with us — and it stays yours.</p>
+    <p class="form-success" role="status">You&rsquo;re on the list.</p>
     <p class="form-note" style="margin-top: 8px; opacity: 0.7;">By joining, you agree to our <a href="/terms.html" style="color: inherit; border-bottom: 1px solid rgba(255,255,255,0.25);">Terms &amp; Privacy</a>.</p>
   </div>
 </section>

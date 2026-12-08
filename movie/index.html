@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Movie — Future Vibrant Self</title>
+<meta name="description" content="Frankie’s story. Made with FVS">
+<meta property="og:title" content="Sample Movie — Future Vibrant Self">
+<meta property="og:description" content="Frankie’s story. Made with FVS">
+<meta property="og:image" content="https://fvsmovies.com/assets/v3/frank-story-poster.jpg">
+<meta property="og:url" content="https://fvsmovies.com/movie/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://fvsmovies.com/movie/">
+<link rel="icon" type="image/png" href="/assets/v3/fvs-logo-960.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0D0B08;          /* warm near-black — "not dead black, has life in it" */
+    --deep: #050403;
+    --ink: #08090d;
+    --text: #eff2f7;
+    --dim: #99a2b2;
+    --faint: #59616f;
+    --teal: #1EC8C8;
+    --pink: #E84B8A;
+    --gold: #F0A500;
+    --hairline: rgba(255,255,255,0.10);
+    --hairline-soft: rgba(255,255,255,0.06);
+    --surface: rgba(255,255,255,0.045);
+    --surface-2: rgba(255,255,255,0.08);
+    --serif: "Newsreader", "Instrument Serif", Georgia, serif;
+    --display: "Instrument Serif", Georgia, serif;
+    --sans: "Montserrat", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --grad: linear-gradient(90deg, var(--teal), var(--pink), var(--gold));
+    --sig: linear-gradient(90deg, #5e8bff, #b65cff, #ff5ca0);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 28px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .grain-page {
+    position: fixed; inset: 0; pointer-events: none; z-index: 90;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'160'%20height%3D'160'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'160'%20height%3D'160'%20filter%3D'url(%23n)'%20opacity%3D'0.5'%2F%3E%3C%2Fsvg%3E");
+    background-size: 160px 160px;
+    opacity: 0.04; mix-blend-mode: soft-light;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 28px; transition: background 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  nav.scrolled { background: rgba(13,11,8,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .wordmark {
+    font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    font-weight: 700; font-size: 12px;
+    letter-spacing: 0.3em; text-transform: uppercase; color: #fff;
+    text-decoration: none;
+    text-shadow:
+      0 0 2px rgba(255,255,255,0.9), 0 0 5px rgba(255,255,255,0.6),
+      0 0 10px rgba(255,255,255,0.35), 0 0 16px rgba(159,232,255,0.3);
+  }
+  .nav-cta {
+    font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: 0.08em;
+    color: var(--text); text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.13); border-radius: 999px;
+    padding: 9px 20px; transition: border-color 0.3s ease;
+  }
+  .nav-cta:hover { border-color: var(--teal); }
+  .wordmark, .nav-tab, .nav-cta { white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-tab { font-family: var(--sans); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; color: var(--text); text-decoration: none; padding: 9px 0; transition: color 0.3s ease; }
+  .nav-tab:hover, .nav-tab[aria-current] { color: var(--teal); }
+  @media (max-width: 640px) {
+    nav { padding: 16px; }
+    .wordmark { font-size: 10px; letter-spacing: 0.06em; }
+    .nav-links { gap: 12px; }
+    .nav-tab, .nav-cta { letter-spacing: 0.02em; }
+    .nav-cta { padding: 6px 12px; }
+  }
+  @media (max-width: 379px) { .wordmark { font-size: 9px; letter-spacing: 0; } .nav-links { gap: 8px; } .nav-tab, .nav-cta { font-size: 11px; } .nav-cta { padding: 5px 9px; } }
+
+  .neon-section {
+    display: block; font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+    font-weight: 700; text-transform: uppercase;
+    font-size: clamp(22px, 3.4vw, 40px); line-height: 1.06; letter-spacing: -0.01em;
+    color: #fff; margin-bottom: 14px;
+    text-shadow: /* glow dialed down 30% (Frank 8-03) */
+      1px 0 0 rgba(255,42,42,0.17), -1px 0 0 rgba(70,150,255,0.17),        /* chromatic fringe */
+      0 0 4px rgba(255,255,255,0.63), 0 0 9px rgba(255,255,255,0.56),      /* tight white halo */
+      0 0 18px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.24),    /* mid white bloom */
+      0 0 52px rgba(159,232,255,0.25), 0 0 80px rgba(159,232,255,0.17);    /* wide cool wash */
+  }
+
+  main { min-height: calc(100vh - 110px); padding: 116px 24px 64px; text-align: center; }
+  h1.neon-section { margin-bottom: 30px; }
+  .frame { width: min(1080px, 100%, calc((100vh - 300px) * 16 / 9)); min-width: min(100%, 560px); margin: 0 auto; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.12); }
+  .frame video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .frame figcaption { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 24px; color: var(--text); padding: 16px 18px 18px; }
+  @media (max-width: 640px) { main { padding: 100px 16px 48px; } }
+
+  footer {
+    border-top: 1px solid var(--hairline-soft); padding: 32px 28px 40px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+  }
+  footer .links { display: flex; gap: 26px; }
+  footer a, footer span { font-family: var(--sans); font-weight: 300; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
+  footer a:hover { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="grain-page"></div>
+
+<nav class="scrolled">
+  <a class="wordmark" href="/">Future Vibrant Self</a>
+  <div class="nav-links">
+    <a class="nav-tab" href="/movie/" aria-current="page">Sample Movie</a>
+    <a class="nav-cta" href="/#waitlist">Try the Beta</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="neon-section">Sample Movie</h1>
+  <figure class="frame">
+    <video id="movie" controls playsinline preload="metadata" poster="/assets/v3/frank-story-poster.jpg" controlslist="nodownload">
+      <source src="/assets/v3/frank-story.mp4" type="video/mp4">
+    </video>
+    <figcaption>Frankie&rsquo;s story. Made with FVS</figcaption>
+  </figure>
+</main>
+
+<footer>
+  <span>© 2026 Future Vibrant Self</span>
+  <div class="links">
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <!--email_off--><a href="mailto:frankie@fvsmovies.com">Contact</a><!--/email_off-->
+    <a href="https://www.instagram.com/futurevibrantself/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://frankjreina.substack.com/" target="_blank" rel="noopener">Substack</a>
+    <a href="https://www.frankreina.com/" target="_blank" rel="noopener">Frank Reina</a>
+  </div>
+</footer>
+
+<script defer src="/assets/site-count.js" data-page="movie"></script>
+<script>
+  document.getElementById('movie').addEventListener('play', () => window.fvsCount?.play('frank'));
+</script>
+</body>
+</html>

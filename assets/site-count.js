@@ -1,4 +1,4 @@
-// Our own visit counter for the homepage and /beta (Frank, Dec 8): visited, played a movie, signed up, and the link code
+// Our own visit counter for the homepage, /movie/ and /beta (Frank, Dec 8): visited, played a movie, signed up, and the link code
 // (?r=, one per ad or post). No name, no email, no IP, no cookies, no outside tracker: one random id per page visit.
 // The page must work the same when this file is blocked, so pages call it as window.fvsCount?.play('trailer').
 (function () {
@@ -24,5 +24,12 @@
     play: function (name) { if (played.indexOf(name) < 0) { played.push(name); send(); } },
     signup: function () { if (!signed) { signed = true; send(); } }
   };
+  // keep the link code when a visitor goes between the homepage and the movie page
+  if (r) document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/movie/"], a[href="/"], a[href^="/#"]');
+    if (!a) return;
+    var u = new URL(a.href);
+    if (!u.searchParams.has('r')) { u.searchParams.set('r', r); a.href = u.href; }
+  }, true);
   send();
 })();
