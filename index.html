@@ -173,6 +173,11 @@
     .nav-tab, .nav-cta { letter-spacing: 0.02em; }
     .nav-cta { padding: 6px 12px; }
   }
+  /* phone: the name on its own line, the menu centered under it (Sample Movie · Press · button) */
+  @media (max-width: 640px) {
+    nav { flex-wrap: wrap; justify-content: center; row-gap: 4px; padding: 12px 12px 10px; }
+    .wordmark { width: 100%; text-align: center; font-size: 11px; letter-spacing: 0.22em; }
+  }
   @media (max-width: 379px) { .wordmark { font-size: 9px; letter-spacing: 0; } .nav-links { gap: 8px; } .nav-tab, .nav-cta { font-size: 11px; } .nav-cta { padding: 5px 9px; } }
 
   /* ── Hero — cold open: black, the glass logo swells, then the words ── */
@@ -585,7 +590,8 @@
   .signup input[type="email"] { font-size: 16px; font-weight: 400; border-color: rgba(255,255,255,0.34); }   /* under 16px a phone zooms the page when the box is tapped */
   .signup input[type="email"]::placeholder { color: var(--dim); }
   .signup input[type="email"]:focus { border-color: var(--teal); }
-  .hero-signup { width: min(420px, 100%); margin-top: 30px; }
+  .hero-sub { font-family: var(--sans); font-weight: 300; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.55; color: var(--text); opacity: 0.88; max-width: 30ch; margin: 18px auto 0; }
+  .hero-signup { width: min(420px, 100%); margin-top: 26px; }
   .hero-signup .form-note { margin-top: 12px; line-height: 20px; color: var(--dim); }
   .hero-signup .form-success { line-height: 1.3; padding: 12px 0; }
 
@@ -606,6 +612,7 @@
   <a class="wordmark" href="#top">FVS Movies</a>
   <div class="nav-links">
     <a class="nav-tab" href="/movie/">Sample Movie</a>
+    <a class="nav-tab" href="/press/">Press</a>
     <a class="nav-cta" href="#waitlist">Tell me when it&rsquo;s ready</a>
   </div>
 </nav>
@@ -618,6 +625,7 @@
   <img class="hero-logo" src="assets/v3/fvs-logo-960.png" alt="FVS" width="960" height="530">
   <div class="hero-content cold-open">
     <h1>Tell your story.<br>We make the movie.</h1>
+    <p class="hero-sub">Tell us about one chapter of your life. We turn it into a short documentary with your own photos and videos.</p>
     <!-- same signup as #waitlist below; a different source, so we can see which box works (Frank, Dec 8: one box, just the email) -->
     <div class="hero-signup">
       <form class="signup" action="https://tffhhfbuwahtavaghugj.supabase.co/functions/v1/waitlist-join" method="POST">

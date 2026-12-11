@@ -108,6 +108,11 @@
     .nav-tab, .nav-cta { letter-spacing: 0.02em; }
     .nav-cta { padding: 6px 12px; }
   }
+  /* phone: the name on its own line, the menu centered under it (Sample Movie · Press · button) */
+  @media (max-width: 640px) {
+    nav { flex-wrap: wrap; justify-content: center; row-gap: 4px; padding: 12px 12px 10px; }
+    .wordmark { width: 100%; text-align: center; font-size: 11px; letter-spacing: 0.22em; }
+  }
   @media (max-width: 379px) { .wordmark { font-size: 9px; letter-spacing: 0; } .nav-links { gap: 8px; } .nav-tab, .nav-cta { font-size: 11px; } .nav-cta { padding: 5px 9px; } }
 
   .neon-section {
@@ -146,6 +151,7 @@
   <a class="wordmark" href="/">FVS Movies</a>
   <div class="nav-links">
     <a class="nav-tab" href="/movie/" aria-current="page">Sample Movie</a>
+    <a class="nav-tab" href="/press/">Press</a>
     <a class="nav-cta" href="/#waitlist">Tell me when it&rsquo;s ready</a>
   </div>
 </nav>
