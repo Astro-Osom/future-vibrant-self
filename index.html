@@ -255,8 +255,10 @@
     .hero-video-play::before { width: 44px; height: 44px; top: 82%; }
     .hero-video-play i { top: 82%; border-width: 8px 0 8px 13px; }
   }
-  /* sound on: triangle → a stop/mute square (tap again to mute) */
-  .hero-video-play.sound-on i { border: 0; width: 16px; height: 16px; border-radius: 3px; background: rgba(255,255,255,0.88); transform: translate(-50%, -50%); }
+  /* sound on: no button over the picture (Frank 12-12); tap the video again to mute */
+  .hero-video-play.sound-on { background: none; }
+  .hero-video-play.sound-on::before, .hero-video-play.sound-on i { opacity: 0; }
+  .hero-video-play:focus:not(:focus-visible) { outline: none; }
   .hero-video.playing .hero-video-play { opacity: 0; pointer-events: none; }
   /* bottom fade → melts into the next image (like the break-img bands) */
   .hero-video::after {
@@ -642,9 +644,9 @@
 
 <!-- full-bleed promo splash — edge to edge, NO borders (Frank 8-03) -->
 <div class="hero-video" id="heroVideo">
-  <video id="heroLoop" autoplay muted loop playsinline preload="auto" poster="assets/v5/promo-poster-first-frame.jpg">
-    <source media="(max-width: 760px)" src="assets/v5/fvs-promo-phone.mp4" type="video/mp4">
-    <source src="assets/v5/fvs-promo.mp4" type="video/mp4">
+  <video id="heroLoop" autoplay muted loop playsinline preload="auto" poster="assets/v6/promo-poster-first-frame.jpg">
+    <source media="(max-width: 760px)" src="assets/v6/fvs-promo-phone.mp4" type="video/mp4">
+    <source src="assets/v6/fvs-promo.mp4" type="video/mp4">
   </video>
   <button class="hero-video-play" id="heroPlay" aria-label="Play with sound"><i></i></button>
 </div>
