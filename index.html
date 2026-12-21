@@ -77,9 +77,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Montserrat:wght@200;300;400&family=League+Spartan:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
-  /* ── Tokens (ported from the app: src/design/tokens.ts, constants/theme.ts) ── */
+
   :root {
-    --void: #0D0B08;          /* warm near-black — "not dead black, has life in it" */
+    --void: #0D0B08;
     --deep: #050403;
     --ink: #08090d;
     --text: #eff2f7;
@@ -112,7 +112,7 @@
   }
   ::selection { background: rgba(30,200,200,0.35); }
 
-  /* film grain over everything (app's Grain component, SVG fractalNoise) */
+
   .grain-page {
     position: fixed; inset: 0; pointer-events: none; z-index: 90;
     background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'160'%20height%3D'160'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'160'%20height%3D'160'%20filter%3D'url(%23n)'%20opacity%3D'0.5'%2F%3E%3C%2Fsvg%3E");
@@ -130,8 +130,9 @@
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   section { position: relative; padding: 24px 0; }
   @media (max-width: 720px) { section { padding: 18px 0; } }
+  #how, #origin { padding-top: clamp(44px, 6vw, 72px); }
 
-  /* reveal on scroll */
+
   .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
   .rv.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
@@ -139,7 +140,7 @@
     * { animation: none !important; }
   }
 
-  /* ── Nav ── */
+
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
@@ -173,14 +174,14 @@
     .nav-tab, .nav-cta { letter-spacing: 0.02em; }
     .nav-cta { padding: 6px 12px; }
   }
-  /* phone: the name on its own line, the menu centered under it (Sample Movie · Press · button) */
+
   @media (max-width: 640px) {
     nav { flex-wrap: wrap; justify-content: center; row-gap: 4px; padding: 12px 12px 10px; }
     .wordmark { width: 100%; text-align: center; font-size: 11px; letter-spacing: 0.22em; }
   }
   @media (max-width: 379px) { .wordmark { font-size: 9px; letter-spacing: 0; } .nav-links { gap: 8px; } .nav-tab, .nav-cta { font-size: 11px; } .nav-cta { padding: 5px 9px; } }
 
-  /* ── Hero — cold open: black, the glass logo swells, then the words ── */
+
   .hero {
     background: #000;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -195,38 +196,33 @@
   @keyframes logoswell { to { opacity: 1; transform: scale(1); } }
   .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
   .hero .mono-label { margin-bottom: 24px; color: var(--dim); }
-  /* ── Neon movie-title card — CSS port of the app's NEON_GLOW_V1 spec ──
-     (workers/movie-assembly/lib/title-card-neon-spec.js): white #FFFFFF core,
-     bold grotesque UPPERCASE (Liberation Sans/Arial Bold), 3-layer glow stack
-     screened on black (tight 6/0.90 · mid 22/0.50 · wide-cool 70/0.38 #9FE8FF),
-     + subtle chromatic fringe (red +2px, blue −2px). */
+
   h1 {
     font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
     font-weight: 700; text-transform: uppercase;
     font-size: clamp(22px, 5vw, 50px); line-height: 1.12; letter-spacing: -0.012em;
     color: #fff; margin: 0 auto; white-space: nowrap;
-    text-shadow: /* glow dialed down 30% (Frank 8-03) */
-      1.4px 0 0 rgba(255,42,42,0.18), -1.4px 0 0 rgba(70,150,255,0.18),   /* chromatic fringe */
-      0 0 5px rgba(255,255,255,0.66), 0 0 11px rgba(255,255,255,0.60),    /* tight white halo */
-      0 0 24px rgba(255,255,255,0.38), 0 0 40px rgba(255,255,255,0.27),   /* mid white bloom */
-      0 0 72px rgba(159,232,255,0.29), 0 0 110px rgba(159,232,255,0.20);  /* wide cool wash */
+    text-shadow:
+      1.4px 0 0 rgba(255,42,42,0.18), -1.4px 0 0 rgba(70,150,255,0.18),
+      0 0 5px rgba(255,255,255,0.66), 0 0 11px rgba(255,255,255,0.60),
+      0 0 24px rgba(255,255,255,0.38), 0 0 40px rgba(255,255,255,0.27),
+      0 0 72px rgba(159,232,255,0.29), 0 0 110px rgba(159,232,255,0.20);
   }
-  /* literary question beneath the neon statement */
+
   .hero-question {
     font-family: var(--serif); font-style: italic;
     font-size: clamp(17px, 2.3vw, 25px); line-height: 1.4;
     color: var(--dim); max-width: 26ch; margin: 22px auto 0;
   }
 
-  /* hero promo video — silent autoplay loop, click to play with sound (Frank 8-03) */
+
   .hero-video {
     position: relative; width: 100%; aspect-ratio: 16 / 9;
     margin: 0; border: 0; border-radius: 0; box-shadow: none;
     overflow: hidden; background: #000; display: block;
   }
   .hero-video iframe, .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-  /* when the YouTube embed loads, it's inserted before the <video> — put it on top
-     and drop the paused loop so it doesn't cover the player (Frank 8-04: play showed nothing) */
+
   .hero-video iframe { z-index: 3; }
   .hero-video.playing video { display: none; }
   .hero-video-play {
@@ -234,7 +230,7 @@
     background: radial-gradient(circle at 50% 66%, rgba(0,0,0,0.03), rgba(0,0,0,0.12));
     transition: opacity 0.35s ease;
   }
-  /* play button below center (66%) + VERY faint at rest, brightens on hover (Frank 8-03) */
+
   .hero-video-play::before {
     content: ""; position: absolute; left: 50%; top: 66%; transform: translate(-50%, -50%);
     width: 72px; height: 72px; border-radius: 50%;
@@ -250,17 +246,17 @@
   }
   .hero-video:hover .hero-video-play::before { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.12); }
   .hero-video:hover .hero-video-play i { border-color: transparent transparent transparent rgba(255,255,255,0.92); }
-  /* phone: smaller and lower, so it does not cover the words in the video */
+
   @media (max-width: 760px) {
     .hero-video-play::before { width: 44px; height: 44px; top: 82%; }
     .hero-video-play i { top: 82%; border-width: 8px 0 8px 13px; }
   }
-  /* sound on: no button over the picture (Frank 12-12); tap the video again to mute */
+
   .hero-video-play.sound-on { background: none; }
   .hero-video-play.sound-on::before, .hero-video-play.sound-on i { opacity: 0; }
   .hero-video-play:focus:not(:focus-visible) { outline: none; }
   .hero-video.playing .hero-video-play { opacity: 0; pointer-events: none; }
-  /* bottom fade → melts into the next image (like the break-img bands) */
+
   .hero-video::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%;
     background: linear-gradient(180deg, rgba(13,11,8,0) 0%, var(--void) 100%);
@@ -278,34 +274,32 @@
     .first-screen .hero-video::after { display: none; }
   }
 
-  /* looping video inside a full-bleed band — show the WHOLE frame (no crop), so the
-     composition is identical on desktop and mobile. Band height follows the media's
-     real aspect ratio; default 16:9, overridden per asset (fish 4:3, 8mm portrait). */
+
   .break-img video, .break-img .break-media { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; }
   .break-media.ar43 { aspect-ratio: 4 / 3; }
 
-  /* standalone vulnerability line (relocated from the removed Why It Matters) */
+
   .vuln-band { text-align: center; padding: 34px 24px 44px; }
 
-  /* How It Works — narrative lines */
+
   .hiw-line { font-family: var(--serif); font-size: clamp(18px, 2.2vw, 26px); line-height: 1.5; color: var(--dim); max-width: 34ch; margin: 0 auto 20px; }
   .hiw-line:last-child { margin-bottom: 0; }
   .hiw-line b { color: var(--text); font-weight: 500; }
-  /* inline "Frank Reina" link in the origin paragraph */
+
   .inline-link { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--dim); padding-bottom: 1px; transition: color .3s ease, border-color .3s ease; }
   .inline-link:hover { color: var(--teal); border-color: var(--teal); }
 
-  /* ── Section titles — same neon movie-title glow as the hero, at section scale ── */
+
   .neon-section {
     display: block; font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
-    font-weight: 700; text-transform: uppercase;
+    font-weight: 700; text-transform: uppercase; text-wrap: balance;
     font-size: clamp(22px, 3.4vw, 40px); line-height: 1.06; letter-spacing: -0.01em;
     color: #fff; margin-bottom: 14px;
-    text-shadow: /* glow dialed down 30% (Frank 8-03) */
-      1px 0 0 rgba(255,42,42,0.17), -1px 0 0 rgba(70,150,255,0.17),        /* chromatic fringe */
-      0 0 4px rgba(255,255,255,0.63), 0 0 9px rgba(255,255,255,0.56),      /* tight white halo */
-      0 0 18px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.24),    /* mid white bloom */
-      0 0 52px rgba(159,232,255,0.25), 0 0 80px rgba(159,232,255,0.17);    /* wide cool wash */
+    text-shadow:
+      1px 0 0 rgba(255,42,42,0.17), -1px 0 0 rgba(70,150,255,0.17),
+      0 0 4px rgba(255,255,255,0.63), 0 0 9px rgba(255,255,255,0.56),
+      0 0 18px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.24),
+      0 0 52px rgba(159,232,255,0.25), 0 0 80px rgba(159,232,255,0.17);
   }
   .cold-open { opacity: 0; animation: coldopen 0.7s ease 0.25s forwards; }
   @keyframes coldopen { to { opacity: 1; } }
@@ -324,7 +318,7 @@
   .chips { font-family: var(--sans); font-weight: 300; font-size: 12px; letter-spacing: 0.06em; color: var(--faint); }
   .chips b { color: var(--dim); font-weight: 400; }
 
-  /* ── Section headings ── */
+
   h2 {
     font-family: var(--display); font-weight: 400;
     font-size: clamp(30px, 4.4vw, 52px); line-height: 1.12; letter-spacing: -0.01em;
@@ -333,7 +327,7 @@
   .lede { color: var(--dim); font-size: clamp(17px, 1.9vw, 20px); line-height: 1.65; max-width: 58ch; }
   .lede em { color: var(--text); font-style: italic; }
 
-  /* ── What FVS Is — full-bleed studio hero (woman filming herself) ── */
+
   .fvs-is { padding: 0; }
   .studio-hero { position: relative; width: 100%; overflow: hidden; margin-top: -1px; }
   .studio-hero img { display: block; width: 100%; height: auto; }
@@ -342,7 +336,7 @@
   .studio-hero-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: 40px; }
   .studio-hero-copy h2 { max-width: none; margin-bottom: 0; white-space: nowrap; font-family: "League Spartan", var(--sans); font-weight: 600; letter-spacing: -0.005em; font-size: clamp(15px, 4vw, 42px); text-shadow: 0 1px 2px rgba(0,0,0,0.75), 0 2px 10px rgba(0,0,0,0.5); }
 
-  /* What FVS Is — "at a glance" benefit list (kept from the old FVS App section, reworded) */
+
   .fvs-benefits { max-width: 700px; text-align: center; padding-top: 44px; }
   .quest-line {
     font-family: var(--serif); font-style: italic;
@@ -362,24 +356,24 @@
     text-shadow: 0 0 8px rgba(30,200,200,0.55);
   }
 
-  /* ── How it works ── */
+
   .how-grid { display: grid; grid-template-columns: 1fr 0.85fr; gap: 48px; align-items: center; }
   @media (max-width: 900px) { .how-grid { grid-template-columns: 1fr; } }
-  .step { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--hairline-soft); }
+  .step { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 22px 0; align-items: baseline; border-top: 1px solid var(--hairline-soft); }
   .step:first-of-type { border-top: none; }
-  .step .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--teal); padding-top: 7px; white-space: nowrap; }
+  .step .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--teal); white-space: nowrap; }
   .step p { color: var(--dim); font-size: 17px; line-height: 1.65; }
   .step p b { color: var(--text); font-weight: 500; }
-  /* real Q1 product screenshot in a phone frame (replaces the CSS mock) */
+
   .phone-shot { width: min(300px, 74vw); margin: 0 auto; border-radius: 44px; overflow: hidden;
     border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 40px 90px rgba(0,0,0,0.55); background: #000; }
   .phone-shot img { width: 100%; display: block; }
-  /* un-numbered closing line under the steps */
+
   .hiw-closing { margin-top: 40px; text-align: center; font-family: var(--display); font-style: italic;
     font-size: clamp(15px, 3.9vw, 42px); line-height: 1.35; color: var(--dim); }
   .hiw-closing b { color: var(--text); font-weight: 400; font-style: normal; }
 
-  /* phone picture */
+
   .phone {
     width: min(300px, 74vw); aspect-ratio: 1284 / 2778;
     margin: 0 auto; position: relative;
@@ -389,7 +383,7 @@
     box-shadow: 0 40px 90px rgba(0,0,0,0.6), inset 0 0 0 7px #000;
     transform: rotate(-3.2deg);
   }
-  .phone::before { /* notch pill */
+  .phone::before {
     content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
     width: 86px; height: 22px; border-radius: 999px; background: #000; z-index: 5;
   }
@@ -405,7 +399,7 @@
   .cam-btn { width: 72px; height: 72px; border-radius: 50%; background: rgba(5,5,5,0.88); display: flex; align-items: center; justify-content: center; }
   .cam-hint { font-family: var(--mono); font-size: 9.5px; color: rgba(255,255,255,0.18); }
 
-  /* ── Poster cards (ported posterBg + sheen + vignette + glow + grain) ── */
+
   .products { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; max-width: 900px; margin-left: auto; margin-right: auto; }
   @media (max-width: 720px) { .products { grid-template-columns: 1fr; max-width: 460px; } }
   .poster {
@@ -418,7 +412,7 @@
     background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'160'%20height%3D'160'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'160'%20height%3D'160'%20filter%3D'url(%23n)'%20opacity%3D'0.5'%2F%3E%3C%2Fsvg%3E");
     background-size: 160px 160px;
   }
-  /* real surfaces on ink — tokens.ts bg2 #0b0d13; per-product tint auras (FC color language) */
+
   .poster { background: #0b0d13; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; }
   .poster .aura { position: absolute; inset: 0; pointer-events: none; }
   .poster.read .aura { background: linear-gradient(160deg, rgba(139,123,255,0.15), rgba(139,123,255,0) 55%); }
@@ -426,7 +420,7 @@
   .p-kicker { position: relative; z-index: 4; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
   .p-name { position: relative; z-index: 4; font-family: var(--display); font-size: 27px; line-height: 1.15; color: #fff; }
   .poster .p-art { position: relative; z-index: 4; margin-bottom: auto; padding-top: 8px; }
-  /* READ — the Story Document reading surface (serif on ink, fading out) */
+
   .doc-surface { position: relative; font-family: var(--serif); font-size: 13.5px; line-height: 1.75; color: rgba(239,242,247,0.6); }
   .doc-surface::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,13,19,0) 25%, #0b0d13 100%); }
   .doc-surface .doc-open { font-family: var(--display); font-size: 30px; line-height: 1; color: rgba(239,242,247,0.85); display: block; margin-bottom: 6px; }
@@ -434,12 +428,12 @@
   .doc-lines i:nth-child(1) { width: 84%; } .doc-lines i:nth-child(2) { width: 92%; }
   .doc-lines i:nth-child(3) { width: 71%; } .doc-lines i:nth-child(4) { width: 88%; }
   .doc-lines i:nth-child(5) { width: 52%; }
-  /* HEAR — waveform + tap-a-word transcript coupling */
+
   .p-wave { display: flex; align-items: center; gap: 3px; height: 44px; margin-bottom: 16px; }
   .p-wave i { display: block; width: 3px; border-radius: 2px; background: linear-gradient(180deg, #5e8bff, #ff5ca0); opacity: 0.85; }
   .p-transcript { font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.7; color: rgba(239,242,247,0.55); }
   .p-transcript .lit { color: var(--teal); font-style: italic; box-shadow: 0 1.5px 0 rgba(30,200,200,0.55); }
-  /* WATCH — the actual My Movies film-strip card (StoryFilmCard + FilmSprocketEdges), true landscape 16:10 */
+
   .dc-block { grid-column: 1 / -1; }
   .film-card { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: #0c0e13; border: 1px solid rgba(255,255,255,0.08); }
   .film-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -473,7 +467,7 @@
   .bonus { margin-top: 48px; text-align: center; font-family: var(--sans); font-weight: 300; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
   .bonus span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 400; }
 
-  /* ── Two ways (mode washes from storyCutTokens) ── */
+
   .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; }
   @media (max-width: 900px) { .modes { grid-template-columns: 1fr; } }
   .mode {
@@ -490,7 +484,7 @@
   .mode p { color: var(--dim); font-size: 16.5px; line-height: 1.65; }
   .mode .beta-note { margin-top: auto; padding-top: 28px; font-style: italic; color: var(--faint); font-size: 14.5px; }
 
-  /* FC editor glimpse */
+
   .editor-glimpse { margin-top: 30px; border-top: 1px solid var(--hairline-soft); padding-top: 26px; }
   .editor-glimpse .line { font-family: var(--serif); font-size: 16px; line-height: 1.9; color: rgba(239,242,247,0.55); }
   .editor-glimpse .line.sel { color: #fff; }
@@ -499,7 +493,7 @@
     border-radius: 4px; padding: 2px 4px;
     box-shadow: 0 2px 0 rgba(10,132,255,0.85);
   }
-  /* the real retake action language — finalCutTokens.ts: color carries meaning */
+
   .pills { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
   .pill {
     font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: 0.06em;
@@ -512,13 +506,13 @@
   .budget-dots { display: inline-flex; gap: 5px; margin-right: 9px; vertical-align: 1px; }
   .budget-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); display: block; }
 
-  /* ── Image breaks / stills — clean full-bleed edges, no blend, no hairline ── */
+
   .break-img { padding: 0; overflow: hidden; position: relative; margin-top: -1px; background: #000; }
   .break-img img { width: 100%; height: auto; display: block; }
-  /* the transform statement, set over the water */
+
   .break-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 48px 60px; }
   .break-copy::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  /* position variants — text anchored to a corner / lower-third (Frank 8-03) */
+
   .break-copy.tl { align-items: flex-start; justify-content: flex-start; text-align: left; }
   .break-copy.tl::before { background: radial-gradient(120% 90% at 0% 0%, rgba(0,0,0,0.62), rgba(0,0,0,0) 56%); }
   .break-copy.tr { align-items: flex-end; justify-content: flex-start; text-align: right; }
@@ -527,20 +521,20 @@
   .break-copy.br::before { background: radial-gradient(120% 90% at 100% 100%, rgba(0,0,0,0.62), rgba(0,0,0,0) 56%); }
   .break-copy.lc { align-items: center; justify-content: flex-end; text-align: center; padding-bottom: 9%; }
   .break-copy.lc::before { background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 46%); }
-  /* top-center — caption sits in the upper third with space below */
+
   .break-copy.tc { align-items: center; justify-content: flex-start; text-align: center; padding-top: 13%; }
   .break-copy.tc::before { background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 48%); }
   .break-copy .bc-line { max-width: 22ch; }
-  /* one-line captions — never wrap (Frank 8-03); responsive so mobile still fits one line */
+
   .bc-line.nw { white-space: nowrap; max-width: none; font-size: clamp(15px, 3.9vw, 42px); }
   .bc-line { position: relative; z-index: 1; font-family: "League Spartan", var(--sans); font-weight: 600; font-size: clamp(15px, 3.9vw, 42px); line-height: 1.2; letter-spacing: -0.005em; color: #fff; max-width: 20ch; text-shadow: 0 1px 2px rgba(0,0,0,0.75), 0 2px 10px rgba(0,0,0,0.5); }
   .bc-sub { position: relative; z-index: 1; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: rgba(255,255,255,0.88); margin-top: 16px; text-shadow: 0 1px 16px rgba(0,0,0,0.6); }
   @media (max-width: 640px) { .break-copy { padding: 34px 28px; } }
 
-  /* ── Origin / trailer ── */
+
   .origin-lede { max-width: 62ch; margin: 0 auto; text-align: center; color: var(--dim); font-size: clamp(17px, 2vw, 20px); line-height: 1.7; }
   .origin-lede em { color: var(--text); }
-  /* trailer = full-bleed splash, sized like the video bands, no borders (Frank 8-03) */
+
   .trailer {
     position: relative; width: 100%; aspect-ratio: 16 / 9;
     margin: 32px 0 0; border: 0; border-radius: 0; overflow: hidden; cursor: pointer; background: #000;
@@ -556,7 +550,7 @@
   .founder-line a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--hairline); padding-bottom: 1px; }
   .founder-line a:hover { color: var(--teal); border-color: var(--teal); }
 
-  /* ── Why it matters ── */
+
   .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 20px; }
   @media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
@@ -568,7 +562,7 @@
   .pillar p { position: relative; z-index: 2; font-size: 15px; line-height: 1.55; color: rgba(239,242,247,0.85); }
   .vuln { margin-top: 26px; text-align: center; font-family: var(--display); font-style: italic; font-size: clamp(21px, 2.8vw, 28px); color: var(--dim); }
 
-  /* ── Waitlist ── */
+
   .waitlist { text-align: center; }
   .waitlist h2 { margin-bottom: 10px; }
   .waitlist .sub { color: var(--dim); font-size: 18px; margin-bottom: 48px; }
@@ -581,13 +575,13 @@
   input::placeholder { color: var(--faint); }
   input:focus { border-color: rgba(30,200,200,0.5); }
   button.cta { border: 0; cursor: pointer; width: 100%; }
-  /* honeypot — off-screen; real users never see/fill it, bots auto-fill it → server drops those */
+
   .hp { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .form-note { margin-top: 26px; font-family: var(--sans); font-weight: 300; font-size: 13px; color: var(--faint); }
   .form-note b { color: var(--dim); font-weight: 400; }
   .trust { margin-top: 40px; font-family: var(--display); font-style: italic; font-size: 19px; color: var(--dim); }
   .form-success { display: none; font-family: var(--display); font-size: 26px; color: var(--text); padding: 30px 0; }
-  .signup input[type="email"] { font-size: 16px; font-weight: 400; border-color: rgba(255,255,255,0.34); }   /* under 16px a phone zooms the page when the box is tapped */
+  .signup input[type="email"] { font-size: 16px; font-weight: 400; border-color: rgba(255,255,255,0.34); }
   .signup input[type="email"]::placeholder { color: var(--dim); }
   .signup input[type="email"]:focus { border-color: var(--teal); }
   .hero-sub { font-family: var(--sans); font-weight: 300; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.55; color: var(--text); opacity: 0.88; max-width: 30ch; margin: 18px auto 0; }
@@ -618,15 +612,12 @@
 </nav>
 
 <main>
-<!-- on a computer: words and signup on the left, the whole video on the right. On a phone: one above the other. -->
 <div class="first-screen">
-<!-- 1 · HERO — cold open: black, the glass-logo ident swells, then the words -->
 <header class="hero" id="top">
   <img class="hero-logo" src="assets/v3/fvs-logo-960.png" alt="FVS" width="960" height="530">
   <div class="hero-content cold-open">
     <h1>Tell your story.<br>We make the movie.</h1>
     <p class="hero-sub">Tell us about one chapter of your life. We turn it into a short documentary with your own photos and videos.</p>
-    <!-- same signup as #waitlist below; a different source, so we can see which box works (Frank, Dec 8: one box, just the email) -->
     <div class="hero-signup">
       <form class="signup" action="https://tffhhfbuwahtavaghugj.supabase.co/functions/v1/waitlist-join" method="POST">
         <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
@@ -640,7 +631,6 @@
   </div>
 </header>
 
-<!-- full-bleed promo splash — edge to edge, NO borders (Frank 8-03) -->
 <div class="hero-video" id="heroVideo">
   <video id="heroLoop" autoplay muted loop playsinline preload="auto" poster="assets/v6/promo-poster-first-frame.jpg">
     <source media="(max-width: 760px)" src="assets/v6/fvs-promo-phone.mp4" type="video/mp4">
@@ -650,7 +640,6 @@
 </div>
 </div>
 
-<!-- 2 · WHAT FVS IS -->
 <section class="fvs-is" id="fvs-is">
   <div class="studio-hero">
     <img src="assets/v3/studio-hero.jpg" alt="Telling your story to your phone" width="1600" height="884" loading="lazy"
@@ -664,7 +653,6 @@
   </div>
 </section>
 
-<!-- the transform statement — set over the water -->
 <section class="break-img">
   <video class="break-media ar43" muted loop playsinline preload="none" poster="assets/v4/still-underwater.jpg">
     <source media="(max-width: 760px)" src="assets/v4/fish-underwater-phone.mp4" type="video/mp4">
@@ -673,7 +661,6 @@
   <div class="break-copy lc"><p class="bc-line nw">Discover something new about you</p></div>
 </section>
 
-<!-- 3 · HOW IT WORKS -->
 <section id="how">
   <div class="wrap">
     <div class="how-grid">
@@ -687,7 +674,7 @@
         <div class="phone"><div class="phone-screen"><img src="assets/v7/my-chapters.jpg" alt="FVS Movies — My Chapters" loading="lazy"></div></div>
       </div>
     </div>
-    <div class="neon-section rv" style="text-align:center; margin-top: 18px; line-height: 1.8;">Time is a gift.<br>Your life is a story</div>
+    <div class="neon-section rv" style="position:relative; z-index:1; text-align:center; margin-top: 18px; line-height: 1.8;">Time is a gift.<br>Your life is a story.</div>
   </div>
 </section>
 
@@ -699,7 +686,6 @@
   <div class="break-copy tl"><p class="bc-line nw">Choose your moments</p></div>
 </section>
 
-<!-- PINK WALL — "we layer it into your movie" -->
 <section class="break-img">
   <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/pink-wall-poster.jpg">
     <source media="(max-width: 760px)" src="assets/v4/pink-wall-phone.mp4" type="video/mp4">
@@ -728,7 +714,6 @@
   <div class="break-copy lc"><p class="bc-line nw">Small moments become big memories</p></div>
 </section>
 
-<!-- 8MM — "a story you can share" (media swapped, captions kept in place) -->
 <section class="break-img">
   <video class="break-media" muted loop playsinline preload="none" poster="assets/v4/8mm-poster.jpg">
     <source media="(max-width: 760px)" src="assets/v4/8mm-phone.mp4" type="video/mp4">
@@ -737,13 +722,11 @@
   <div class="break-copy tr"><p class="bc-line nw">A story you can share</p></div>
 </section>
 
-<!-- SUNSET WOMAN — "for future generations" -->
 <section class="break-img">
   <img src="assets/v3/sunset-woman.jpg?v=2" alt="A woman at sunset">
   <div class="break-copy tr"><p class="bc-line nw">For future generations</p></div>
 </section>
 
-<!-- 6 · WHERE IT BEGAN -->
 <section id="origin">
   <div class="wrap">
     <div class="rv" style="text-align:center;">
@@ -763,15 +746,9 @@
   </div>
 </section>
 
-<!-- 8 · WAITLIST -->
 <section class="waitlist" id="waitlist">
   <div class="wrap rv">
     <div class="neon-section" style="margin-bottom: 34px;">Your story is your value.</div>
-    <!--
-      Waitlist backend: Supabase `waitlist-join` edge fn (migration 095_waitlist_signups,
-      verify_jwt:false). Cut over from Formspree 2026-08-04 per MR_W_WAITLIST_BETA100_SPEC.
-      Fields email/source posted as FormData via the fetch handler below.
-    -->
     <form class="signup" action="https://tffhhfbuwahtavaghugj.supabase.co/functions/v1/waitlist-join" method="POST">
       <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
       <input type="hidden" name="source" value="website-v3">
@@ -790,8 +767,7 @@
   <div class="links">
     <a href="/terms.html">Terms</a>
     <a href="/privacy">Privacy</a>
-    <!--email_off--><a href="mailto:frankie@fvsmovies.com">Contact</a><!--/email_off-->
-    <a href="https://www.instagram.com/futurevibrantself/" target="_blank" rel="noopener">Instagram</a>
+<a href="mailto:frankie@fvsmovies.com">Contact</a>    <a href="https://www.instagram.com/futurevibrantself/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://frankjreina.substack.com/" target="_blank" rel="noopener">Substack</a>
     <a href="https://www.frankiereina.com/" target="_blank" rel="noopener">Frank Reina</a>
   </div>
